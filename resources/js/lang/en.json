@@ -1,0 +1,10 @@
+{
+    "welcome": {
+        "documentation": "Documentation"
+    },
+    "language": {
+        "label": "Language",
+        "de": "German",
+        "en": "English"
+    }
+}

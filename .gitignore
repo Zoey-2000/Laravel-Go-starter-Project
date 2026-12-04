@@ -1,0 +1,20 @@
+/app
+/app.exe
+*.test
+coverage.out
+/node_modules
+/.vite
+/public/build
+/public/hot
+/bootstrap/ssr
+.env
+.env.*
+!.env.example
+/storage/framework/air
+/storage/framework/air-queue
+
+# Editors and OS
+/.idea
+/.vscode
+.DS_Store
+Thumbs.db

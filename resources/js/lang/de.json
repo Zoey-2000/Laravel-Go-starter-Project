@@ -1,10 +1,6 @@
 {
-    "welcome": {
-        "documentation": "Dokumentation"
-    },
-    "language": {
-        "label": "Sprache",
-        "de": "Deutsch",
-        "en": "Englisch"
-    }
+    "Documentation": "Dokumentation",
+    "English": "Englisch",
+    "German": "Deutsch",
+    "Language": "Sprache"
 }

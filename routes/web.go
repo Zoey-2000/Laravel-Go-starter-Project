@@ -1,14 +1,13 @@
 package routes
 
 import (
+	"app/handlers/locale"
+	"app/handlers/welcome"
 	"net/http"
 
 	"go.laravel.com/config"
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
-
-	"app/handlers/locale"
-	"app/handlers/welcome"
 )
 
 func Web(route *routing.Router, cfg *config.Config) {

@@ -1,10 +1,9 @@
 package listeners
 
 import (
+	"app/events"
 	"context"
 	"log/slog"
-
-	"app/events"
 )
 
 func HandleExample(ctx context.Context, e events.ExampleEvent) error {

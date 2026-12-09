@@ -5,9 +5,12 @@ export default function LanguageSwitcher() {
     const { locale, supportedLocales } = usePage().props;
     const { t } = useTranslation();
 
+    // Written out rather than built from the code, so lang:sync can find the texts.
+    const names: Record<string, string> = { de: t('German'), en: t('English') };
+
     return (
         <select
-            aria-label={t('language.label')}
+            aria-label={t('Language')}
             value={locale}
             onChange={(event) =>
                 router.put('/locale', { locale: event.target.value }, { preserveScroll: true, preserveState: true })
@@ -16,7 +19,7 @@ export default function LanguageSwitcher() {
         >
             {supportedLocales.map((code) => (
                 <option key={code} value={code}>
-                    {t(`language.${code}`)}
+                    {names[code] ?? code}
                 </option>
             ))}
         </select>

@@ -1,10 +1,9 @@
 package feature_test
 
 import (
+	"app/tests"
 	"net/url"
 	"testing"
-
-	"app/tests"
 )
 
 func TestPagesShareTheDefaultLocale(t *testing.T) {

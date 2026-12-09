@@ -1,9 +1,9 @@
 package factories
 
 import (
-	"go.laravel.com/factory"
-
 	"app/models"
+
+	"go.laravel.com/factory"
 )
 
 var User = factory.New(func(fake *factory.Faker) models.User {

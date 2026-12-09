@@ -1,14 +1,6 @@
 package bootstrap
 
 import (
-	laravel "go.laravel.com"
-	"go.laravel.com/auth"
-	"go.laravel.com/config"
-	"go.laravel.com/db"
-	"go.laravel.com/db/mysql"
-	"go.laravel.com/inertia"
-	"go.laravel.com/web"
-
 	"app/commands"
 	"app/database/migrations"
 	"app/database/schema"
@@ -20,6 +12,16 @@ import (
 	"app/resources"
 	"app/routes"
 	"app/services"
+	"os"
+	"strings"
+
+	laravel "go.laravel.com"
+	"go.laravel.com/auth"
+	"go.laravel.com/config"
+	"go.laravel.com/db"
+	"go.laravel.com/db/mysql"
+	"go.laravel.com/inertia"
+	"go.laravel.com/web"
 )
 
 func Options() laravel.Options {
@@ -31,6 +33,12 @@ func Options() laravel.Options {
 			Health:   "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+			// Behind a reverse proxy that terminates TLS, its X-Forwarded-* headers tell the visitor's IP and
+			// that they used HTTPS. Laravel only believes them from the proxies listed here.
+			if proxies := os.Getenv("TRUSTED_PROXIES"); proxies != "" {
+				m.Proxies = strings.Split(strings.ReplaceAll(proxies, " ", ""), ",")
+			}
+
 			m.Web.Append(auth.Session[models.User]{})
 
 			m.Web.Append(inertia.Middleware{

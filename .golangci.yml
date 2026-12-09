@@ -1,0 +1,55 @@
+version: '2'
+
+linters:
+    default: all
+    disable:
+        - depguard
+        - gochecknoglobals
+        - paralleltest
+        - testpackage
+        - revive
+        - wrapcheck
+        - wsl
+        - tagliatelle
+        - cyclop
+        # Deprecated, superseded by exhaustruct_v5 and gomodguard_v2 (enabled via "all").
+        - exhaustruct
+        - gomodguard
+        # Laravel's option structs (laravel.Options, inertia.Middleware, db.Migration, ...) are meant to be
+        # partially filled, so requiring every field would only add noise.
+        - exhaustruct_v5
+        # Short names like r, c, t and ok are idiomatic Go and the framework's own convention.
+        - varnamelen
+        # `if err := ...; err != nil` is idiomatic Go.
+        - noinlineerr
+    settings:
+        funlen:
+            lines: 100
+        lll:
+            # Match golines below, so formatted code never fails the line-length check.
+            line-length: 150
+    exclusions:
+        rules:
+            # Tests read and write temporary files on purpose, and spell out expected values instead of hiding them in constants.
+            - path: _test\.go$
+              linters:
+                  - gosec
+                  - goconst
+            - path: ^tests[\\/]tests\.go$
+              linters:
+                  - goconst
+
+formatters:
+    enable:
+        - gofmt
+        - gofumpt
+        - goimports
+        - golines
+        - swaggo
+    settings:
+        gofumpt:
+            extra:
+                group-params: true
+                clothe-returns: true
+        golines:
+            max-len: 150

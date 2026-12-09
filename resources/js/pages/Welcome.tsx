@@ -31,7 +31,7 @@ export default function Welcome({ laravelVersion }: Props) {
                         target="_blank"
                         className="font-medium text-zinc-450 underline decoration-zinc-500/30 underline-offset-4 transition hover:decoration-zinc-500 text-[11px]"
                     >
-                        {t('welcome.documentation')}
+                        {t('Documentation')}
                     </a>
                     <LanguageSwitcher />
                 </footer>

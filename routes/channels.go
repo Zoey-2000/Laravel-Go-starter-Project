@@ -1,10 +1,10 @@
 package routes
 
 import (
+	"app/models"
+
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
-
-	"app/models"
 )
 
 func Channels(channel *routing.Channels) {

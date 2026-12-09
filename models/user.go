@@ -16,6 +16,8 @@ type User struct {
 	RememberToken   *string    `json:"-"`
 	CreatedAt       time.Time  `json:"created_at"`
 	UpdatedAt       time.Time  `json:"updated_at"`
+
+	Roles []UserRole `json:"roles,omitzero" model:"belongs_to_many,table=user_user_roles"`
 }
 
 func CurrentUser(ctx context.Context) *User {

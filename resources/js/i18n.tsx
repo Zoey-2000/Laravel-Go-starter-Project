@@ -21,9 +21,13 @@ function createI18n(locale: Locale): i18n {
     void instance.use(initReactI18next).init({
         resources,
         lng: locale,
-        fallbackLng: 'de',
+        // Keys are the English texts themselves, so English is the fallback for every other language.
+        fallbackLng: 'en',
+        // Texts may contain "." and ":", which would otherwise split them into nested keys and namespaces.
+        keySeparator: false,
+        nsSeparator: false,
         initAsync: false,
-        // lang:sync adds missing keys as "", so those fall back to German until translated.
+        // lang:sync adds missing translations as "", so those fall back to English until translated.
         returnEmptyString: false,
         interpolation: { escapeValue: false },
     });

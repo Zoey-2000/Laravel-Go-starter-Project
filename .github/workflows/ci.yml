@@ -78,6 +78,11 @@ jobs:
                   key: deps-${{ hashFiles('go.sum', 'package-lock.json') }}
                   restore-keys: deps-
 
+            # The checkout belongs to the runner's user, not the container's root, so git refuses it as "dubious
+            # ownership" and go build can't stamp the commit into the binary. Mark the workspace as safe.
+            - name: trust the checkout
+              run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
             - name: go build
               env:
                   CGO_ENABLED: '0'

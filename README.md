@@ -21,7 +21,6 @@ Scheduled tasks are defined in `commands/schedule.go`, so only `./app schedule:r
 - `go run . key:generate` generates the application key.
 - `go run . route:list` lists the registered routes.
 - `go run . cache:clear` clears the application cache.
-- `go run . down` / `go run . up` puts the application into / out of maintenance mode.
 
 ### Queue and scheduler
 

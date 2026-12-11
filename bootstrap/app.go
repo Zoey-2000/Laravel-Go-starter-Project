@@ -48,6 +48,8 @@ func Options() laravel.Options {
 		},
 		Views: resources.Views,
 
+		Users: []laravel.UserProvider{laravel.Users[models.User](models.Users{})},
+
 		Drivers:    []db.Driver{mysql.Driver},
 		Migrations: migrations.All,
 		Schema:     schema.Dumps,
@@ -63,7 +65,13 @@ func Options() laravel.Options {
 }
 
 func share(r *web.Request) (inertia.Props, error) {
+	abilities := []models.Ability{}
+	if user := models.CurrentUser(r); user != nil {
+		abilities = user.GrantedAbilities()
+	}
+
 	return inertia.Props{
+		"auth.abilities":   abilities,
 		"name":             config.From(r).App.Name,
 		"status":           r.Session().Get("status"),
 		"locale":           locale.Current(r),

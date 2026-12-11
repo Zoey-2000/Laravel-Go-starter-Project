@@ -2,6 +2,7 @@ package models
 
 import (
 	"context"
+	"slices"
 	"strconv"
 	"time"
 
@@ -35,6 +36,25 @@ func (u User) AuthRememberToken() string {
 	}
 
 	return *u.RememberToken
+}
+
+// HasAbility needs the user's roles loaded, which Users.Find does for the logged-in user.
+func (u User) HasAbility(ability Ability) bool {
+	return slices.ContainsFunc(u.Roles, func(role UserRole) bool {
+		return role.IsSystemAdmin || slices.Contains(role.Permissions.V, ability)
+	})
+}
+
+func (u User) GrantedAbilities() []Ability {
+	granted := make([]Ability, 0, len(Abilities))
+
+	for _, definition := range Abilities {
+		if u.HasAbility(definition.Ability) {
+			granted = append(granted, definition.Ability)
+		}
+	}
+
+	return granted
 }
 
 func CurrentUser(ctx context.Context) *User {
